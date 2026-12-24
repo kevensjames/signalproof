@@ -55,9 +55,14 @@ SignalProof scans the whole file but retains only counts and inferred types. Bas
 
 ## CI usage
 
-Commit the generated baseline, then add one step to your workflow:
+Commit the generated baseline, then add these steps to your workflow, after the checkout step:
 
 ```yaml
+- uses: actions/setup-python@v7
+  with:
+    python-version: "3.14"
+- name: Install SignalProof
+  run: python -m pip install "git+https://github.com/kevensjames/signalproof.git@v0.1.0"
 - name: Verify CSV contract
   run: signalproof check data/orders.csv --baseline contracts/orders.json
 ```
